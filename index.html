@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUB-CETIS 72 | Portal Estudiantil DGETI</title>
+
+  <!-- Tipografías Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Montserrat:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+
+  <!-- Iconos Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Hoja de estilos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Contenedor global de notificaciones Toast -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- =========================================================
+       VISTA 1: INICIO DE SESIÓN
+  ========================================================= -->
+  <section id="vista-login" class="vista activa">
+    <div class="fondo-diagonal">
+      <div class="panel-gris-superior"></div>
+    </div>
+
+    <!-- Barra superior derecha (Aquí se alinean el Reloj + Campanita + DGETI) -->
+    <div class="top-right-bar">
+      <span class="texto-dgeti">DGETI • SEP</span>
+      <button type="button" class="icon-top-btn" onclick="llenarDemo()" title="Cargar datos demo">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+      </button>
+    </div>
+
+    <main class="pantalla-login">
+      <!-- Columna izquierda: Identidad institucional -->
+      <div class="login-presentacion">
+        <div class="login-marca-superior">
+          <!-- Logo institucional DGETI -->
+          <img src="img/logo-dgeti.png" alt="Logo DGETI" class="engrane-dgeti">
+          <div>
+            <span class="etiqueta-plantel">PLANTEL MINATITLÁN, VERACRUZ</span>
+            <h1 class="titulo-cursivo">Hub-Cetis 72</h1>
+          </div>
+        </div>
+
+        <div class="marco-imagen">
+          <img
+            src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 420'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23132a46'/%3E%3Cstop offset='55%25' stop-color='%23691c32'/%3E%3Cstop offset='100%25' stop-color='%234a1122'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='420' fill='url(%23bg)'/%3E%3Ccircle cx='660' cy='90' r='130' fill='rgba(200,157,40,0.14)'/%3E%3Ccircle cx='140' cy='350' r='150' fill='rgba(29,67,112,0.32)'/%3E%3Cg fill='none' stroke='rgba(255,255,255,0.18)' stroke-width='2'%3E%3Crect x='90' y='85' width='620' height='250' rx='22'/%3E%3Cline x1='90' y1='135' x2='710' y2='135'/%3E%3C/g%3E%3Ccircle cx='125' cy='110' r='7' fill='%23c89d28'/%3E%3Ccircle cx='148' cy='110' r='7' fill='%230b7a5a'/%3E%3Ccircle cx='171' cy='110' r='7' fill='%23ffffff'/%3E%3Ctext x='400' y='205' text-anchor='middle' font-family='Montserrat, sans-serif' font-weight='800' font-size='34' fill='%23ffffff'%3EAULA DIGITAL INTERACTIVA%3C/text%3E%3Ctext x='400' y='245' text-anchor='middle' font-family='Montserrat, sans-serif' font-weight='600' font-size='18' fill='%23e2e8f0'%3ETemarios • Apuntes • Recursos • Evaluaciones en Vivo%3C/text%3E%3Crect x='295' y='272' width='210' height='34' rx='17' fill='%230b7a5a'/%3E%3Ctext x='400' y='294' text-anchor='middle' font-family='Montserrat, sans-serif' font-weight='700' font-size='14' fill='%23ffffff'%3ECETis No. 72 • DGETI%3C/text%3E%3C/svg%3E"
+            alt="Aula Digital HUB-CETIS 72"
+          >
+        </div>
+
+        <p class="descripcion-cultura">
+          Plataforma académica del <strong>CETis No. 72</strong> diseñada para organizar tus asignaturas, estudiar temas interactivos, guardar apuntes personales y medir tu progreso escolar en tiempo real.
+        </p>
+      </div>
+
+      <!-- Columna derecha: Tarjeta de acceso -->
+      <div class="tarjeta-datos">
+        <div class="tarjeta-header">
+          <div>
+            <h2>Acceso Estudiantil</h2>
+            <p class="tarjeta-sub">Ingresa tus datos escolares para continuar</p>
+          </div>
+          <button type="button" id="btnLimpiar" class="btn-cerrar-x" title="Limpiar formulario">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <form id="loginForm" class="lista-campos">
+          <div class="fila-campo">
+            <div class="icono-campo"><i class="fa-solid fa-envelope"></i></div>
+            <input type="email" id="correo" placeholder="Correo institucional (@dgeti.sems.gob.mx)" required>
+          </div>
+
+          <div class="fila-campo">
+            <div class="icono-campo"><i class="fa-solid fa-id-card"></i></div>
+            <input type="text" id="matricula" placeholder="Matrícula / Número de control" required>
+          </div>
+
+          <div class="fila-campo">
+            <div class="icono-campo icono-password">
+              <i class="fa-solid fa-lock"></i>
+              <span class="asteriscos">***</span>
+            </div>
+            <input type="password" id="password" placeholder="Contraseña" required>
+          </div>
+
+          <div class="fila-campo">
+            <div class="icono-campo"><i class="fa-solid fa-mobile-screen-button"></i></div>
+            <input type="tel" id="telefono" placeholder="Teléfono de contacto">
+          </div>
+
+          <div class="fila-campo">
+            <div class="icono-campo"><i class="fa-solid fa-user-graduate"></i></div>
+            <input type="text" id="usuario" placeholder="Nombre completo del alumno" required>
+          </div>
+
+          <div class="login-acciones">
+            <button type="submit" id="btnExplorar" class="btn-explorar">EXPLORAR</button>
+            <button type="button" class="btn-demo-link" onclick="llenarDemo()">
+              Rellenar con Datos Demo
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <button type="button" id="btnSalir" class="btn-salida" title="Reiniciar formulario">
+      <i class="fa-solid fa-right-from-bracket"></i>
+    </button>
+  </section>
+
+  <!-- =========================================================
+       VISTA 2: RUEDA MANUAL DE SELECCIÓN DE MATERIAS
+  ========================================================= -->
+  <section id="vista-materias" class="vista oculta">
+    <div class="fondo-diagonal">
+      <div class="panel-gris-superior"></div>
+    </div>
+
+    <!-- Barra superior derecha (Reloj + Campanita + Volver) -->
+    <div class="top-right-bar">
+      <button type="button" class="btn-volver-login" onclick="cambiarVista('vista-login')">
+        <i class="fa-solid fa-arrow-left"></i> Inicio de sesión
+      </button>
+    </div>
+
+    <main class="pantalla-rueda">
+      <header class="rueda-encabezado">
+        <span class="badge-semestre">
+          <i class="fa-solid fa-graduation-cap"></i> PLAN DE ESTUDIOS DGETI • CETIS 72
+        </span>
+        <h1>Selecciona tu Asignatura</h1>
+        <p>Gira la rueda manualmente con las flechas, arrastrando o con tu teclado</p>
+      </header>
+
+      <!-- Carrusel / Rueda semicircular -->
+      <div id="rueda-wrapper" class="rueda-wrapper">
+        <button type="button" class="rueda-flecha izq" onclick="girarRueda(-1)" aria-label="Materia anterior">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <div id="rueda-track" class="rueda-stage"></div>
+
+        <button type="button" class="rueda-flecha der" onclick="girarRueda(1)" aria-label="Materia siguiente">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Puntos indicadores -->
+      <div id="rueda-dots" class="rueda-dots"></div>
+
+      <!-- Tarjeta de detalle de materia seleccionada -->
+      <div class="rueda-detalle-card">
+        <span id="rueda-tag" class="materia-tag">ASIGNATURA ACTIVA • 4 TEMAS</span>
+        <h2 id="rueda-titulo">Cultura Digital</h2>
+        <p id="rueda-desc">Ciudadanía digital, huella en la red, verificación de información, licencias Creative Commons e IA ética.</p>
+        <button type="button" id="btn-entrar-materia" class="btn-verde btn-entrar-rueda" onclick="entrarMateriaSeleccionada()">
+          Entrar a Cultura Digital <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </main>
+  </section>
+
+  <!-- =========================================================
+       VISTA 3: AULA VIRTUAL DE LA MATERIA
+  ========================================================= -->
+  <section id="vista-aula" class="vista oculta">
+    <div class="fondo-diagonal-aula"></div>
+
+    <!-- Barra de navegación superior -->
+    <header class="navbar-aula">
+      <div class="navbar-contenedor">
+        <button type="button" class="brand-area" onclick="cambiarVista('vista-materias')" title="Cambiar de materia">
+          <div id="nav-materia-badge" class="brand-badge">CD</div>
+          <div class="brand-textos">
+            <strong id="nav-materia-nombre">Cultura Digital</strong>
+            <span><i class="fa-solid fa-rotate"></i> Cambiar materia</span>
+          </div>
+        </button>
+
+        <nav class="nav-tabs">
+          <button type="button" class="nav-tab active" data-sec="sec-inicio" onclick="navegarSeccion('sec-inicio')">
+            <i class="fa-solid fa-house"></i> Inicio
+          </button>
+          <button type="button" class="nav-tab" data-sec="sec-temario" onclick="navegarSeccion('sec-temario')">
+            <i class="fa-solid fa-book"></i> Temario
+          </button>
+          <button type="button" class="nav-tab" data-sec="sec-recursos" onclick="navegarSeccion('sec-recursos')">
+            <i class="fa-solid fa-folder-open"></i> Recursos
+          </button>
+          <button type="button" class="nav-tab" data-sec="sec-apuntes" onclick="navegarSeccion('sec-apuntes')">
+            <i class="fa-solid fa-note-sticky"></i> Apuntes
+          </button>
+          <button type="button" class="nav-tab" data-sec="sec-quiz" onclick="navegarSeccion('sec-quiz')">
+            <i class="fa-solid fa-circle-question"></i> Quiz
+          </button>
+        </nav>
+
+        <div class="navbar-derecha">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="buscadorGlobal" placeholder="Buscar en materia...">
+          </div>
+
+          <!-- Aquí script.js alinea el Reloj + Campanita de notificaciones -->
+
+          <button type="button" class="user-pill" onclick="navegarSeccion('sec-perfil')">
+            <span id="avatar-iniciales" class="avatar-circle">AL</span>
+            <span id="saludo-nombre">Ana</span>
+          </button>
+
+          <button type="button" class="btn-icon-salir" onclick="cerrarSesion()" title="Cerrar sesión">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido principal del aula -->
+    <main class="aula-contenedor">
+      <!-- Panel de resultados de búsqueda rápida -->
+      <div id="panel-busqueda" class="panel-busqueda oculto">
+        <div class="busqueda-header">
+          <strong>Resultados en esta asignatura</strong>
+          <button type="button" onclick="cerrarBusqueda()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="lista-resultados-busqueda" class="busqueda-grid"></div>
+      </div>
+
+      <!-- ================= SECCIÓN 1: INICIO DE MATERIA ================= -->
+      <section id="sec-inicio" class="seccion-aula activa">
+        <div class="materia-portada-card">
+          <div class="materia-portada-info">
+            <span class="pill-verde">AULA VIRTUAL • CETIS 72</span>
+            <h1 id="materia-banner-nombre">Cultura Digital</h1>
+            <p>Explora los temas interactivos, guarda tus propios apuntes y valida tu aprendizaje con evaluaciones rápidas.</p>
+          </div>
+          <div class="materia-portada-avance">
+            <div class="avance-label-row">
+              <span>Progreso de la materia</span>
+              <strong id="global-pct">0%</strong>
+            </div>
+            <div class="progress-track-dark">
+              <div id="global-barra" class="progress-fill-gold" style="width: 0%;"></div>
+            </div>
+            <button type="button" class="btn-verde full-width" onclick="abrirLeccionActual()">
+              <i class="fa-solid fa-play"></i> Continuar estudiando
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-secciones-menu">
+          <button type="button" class="seccion-menu-card" onclick="navegarSeccion('sec-temario')">
+            <div class="sec-menu-icono verde"><i class="fa-solid fa-book-open"></i></div>
+            <div class="sec-menu-texto">
+              <span id="kpi-modulos" class="sec-menu-badge">0 / 4 temas completados</span>
+              <h3>Temario de Estudio</h3>
+              <p>Lecturas estructuradas, ejemplos prácticos y conceptos clave.</p>
+            </div>
+            <i class="fa-solid fa-chevron-right sec-menu-flecha"></i>
+          </button>
+
+          <button type="button" class="seccion-menu-card" onclick="navegarSeccion('sec-recursos')">
+            <div class="sec-menu-icono dorado"><i class="fa-solid fa-layer-group"></i></div>
+            <div class="sec-menu-texto">
+              <span id="kpi-recursos" class="sec-menu-badge">3 materiales disponibles</span>
+              <h3>Recursos Didácticos</h3>
+              <p>Infografías, glosarios, videos y retos interactivos con XP.</p>
+            </div>
+            <i class="fa-solid fa-chevron-right sec-menu-flecha"></i>
+          </button>
+
+          <button type="button" class="seccion-menu-card" onclick="navegarSeccion('sec-apuntes')">
+            <div class="sec-menu-icono marino"><i class="fa-solid fa-pen-nib"></i></div>
+            <div class="sec-menu-texto">
+              <span id="kpi-apuntes" class="sec-menu-badge">0 notas • 0 favoritos</span>
+              <h3>Mis Apuntes</h3>
+              <p>Crea notas rápidas por materia y consulta tus recursos favoritos.</p>
+            </div>
+            <i class="fa-solid fa-chevron-right sec-menu-flecha"></i>
+          </button>
+
+          <button type="button" class="seccion-menu-card" onclick="navegarSeccion('sec-quiz')">
+            <div class="sec-menu-icono coral"><i class="fa-solid fa-clipboard-check"></i></div>
+            <div class="sec-menu-texto">
+              <span id="kpi-quiz-estado" class="sec-menu-badge">Evaluación pendiente</span>
+              <h3>Evaluación / Quiz</h3>
+              <p>Cuestionario con retroalimentación inmediata y puntaje.</p>
+            </div>
+            <i class="fa-solid fa-chevron-right sec-menu-flecha"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= SECCIÓN 2A: TEMARIO ================= -->
+      <section id="sec-temario" class="seccion-aula oculta">
+        <div class="sec-titulo-flex">
+          <div>
+            <h1 id="temario-materia-nombre">Cultura Digital</h1>
+            <p>Selecciona un tema para abrir su ficha completa de estudio</p>
+          </div>
+          <span id="inicio-xp" class="pill-verde-suave">1,200 XP</span>
+        </div>
+
+        <div id="lista-temario-cards" class="grid-temario-limpio"></div>
+      </section>
+
+      <!-- ================= SECCIÓN 2B: LECCIÓN INDIVIDUAL ================= -->
+      <section id="sec-leccion" class="seccion-aula oculta">
+        <div class="barra-volver-leccion">
+          <button type="button" class="btn-outline" onclick="navegarSeccion('sec-temario')">
+            <i class="fa-solid fa-arrow-left"></i> Volver al temario
+          </button>
+          <span id="estudio-meta-info" class="texto-gris-peq">Lectura • 10 min</span>
+        </div>
+
+        <article class="card-blanca estudio-unico-card">
+          <span id="estudio-modulo-badge" class="pill-verde-suave">MÓDULO 1</span>
+          <h1 id="estudio-titulo-principal" class="estudio-titulo">Título de la lección</h1>
+
+          <div class="caja-objetivos">
+            <h4><i class="fa-solid fa-bullseye"></i> Objetivos de aprendizaje</h4>
+            <ul id="estudio-objetivos"></ul>
+          </div>
+
+          <h3 id="estudio-subtitulo" style="color: var(--azul-marino); font-size: 1.08rem;">Subtítulo</h3>
+          <p id="estudio-parrafo" class="estudio-texto"></p>
+
+          <div id="estudio-ejemplo" class="caja-ejemplo"></div>
+
+          <div class="conceptos-bloque">
+            <h4>Conceptos clave</h4>
+            <div id="estudio-conceptos" class="grid-conceptos"></div>
+          </div>
+
+          <div class="estudio-botones">
+            <button type="button" class="btn-outline" onclick="guardarLeccionEnApuntes()">
+              <i class="fa-solid fa-bookmark"></i> Guardar en Apuntes
+            </button>
+            <button type="button" class="btn-verde" onclick="completarLeccionActual()">
+              <i class="fa-solid fa-circle-check"></i> Completar y continuar
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= SECCIÓN 3: RECURSOS ================= -->
+      <section id="sec-recursos" class="seccion-aula oculta">
+        <div class="sec-titulo-flex">
+          <div>
+            <h1>Recursos Didácticos</h1>
+            <p>Materiales complementarios y actividades para reforzar cada unidad</p>
+          </div>
+          <span id="meta-diaria-texto" class="pill-verde-suave">25/30 min</span>
+        </div>
+
+        <div id="filtros-catalogo" class="filtros-row">
+          <button type="button" class="filtro-pill active" data-filtro="todos">Todos</button>
+          <button type="button" class="filtro-pill" data-filtro="VIDEO">Videos</button>
+          <button type="button" class="filtro-pill" data-filtro="INFOGRAFÍA">Infografías</button>
+          <button type="button" class="filtro-pill" data-filtro="LECTURA">Lecturas</button>
+          <button type="button" class="filtro-pill" data-filtro="ACTIVIDAD">Actividades</button>
+          <button type="button" class="filtro-pill" data-filtro="GLOSARIO">Glosarios</button>
+        </div>
+
+        <div id="grid-recursos" class="grid-tres-cols"></div>
+      </section>
+
+      <!-- ================= SECCIÓN 4: APUNTES Y FAVORITOS ================= -->
+      <section id="sec-apuntes" class="seccion-aula oculta">
+        <div class="sec-titulo-flex">
+          <div>
+            <h1>Mis Apuntes y Favoritos</h1>
+            <p>Organiza tus resúmenes personales por asignatura</p>
+          </div>
+          <div class="apuntes-top-btns">
+            <button type="button" class="btn-verde" onclick="abrirModalNuevaNota()">
+              <i class="fa-solid fa-plus"></i> Nueva Nota
+            </button>
+          </div>
+        </div>
+
+        <div class="subtabs-bar">
+          <button type="button" id="subtab-notas" class="subtab-btn active" onclick="cambiarSubtabApuntes('notas')">
+            <i class="fa-solid fa-note-sticky"></i> Notas (<span id="contador-notas">0</span>)
+          </button>
+          <button type="button" id="subtab-favoritos" class="subtab-btn" onclick="cambiarSubtabApuntes('favoritos')">
+            <i class="fa-solid fa-star"></i> Favoritos (<span id="contador-favoritos">0</span>)
+          </button>
+        </div>
+
+        <div id="vista-subtab-notas" class="grid-dos-cols"></div>
+        <div id="vista-subtab-favoritos" class="grid-dos-cols oculto"></div>
+      </section>
+
+      <!-- ================= SECCIÓN 5: EVALUACIÓN / QUIZ ================= -->
+      <section id="sec-quiz" class="seccion-aula oculta">
+        <div class="sec-titulo-flex">
+          <div>
+            <h1>Evaluación Rápida</h1>
+            <p>Responde cada reactivo para obtener tu calificación</p>
+          </div>
+          <div class="timer-pill">
+            <i class="fa-regular fa-clock"></i> <strong id="quiz-timer">05:00 min</strong>
+          </div>
+        </div>
+
+        <div class="card-blanca quiz-unico-card">
+          <div class="quiz-head">
+            <div id="quiz-mapa" class="mapa-numeros"></div>
+            <strong id="quiz-puntaje" class="pill-verde-suave">0 / 30 pts</strong>
+          </div>
+
+          <span id="quiz-progreso-texto" class="quiz-step">Pregunta 1 de 3</span>
+          <h2 id="quiz-pregunta-texto" class="quiz-pregunta">Pregunta</h2>
+
+          <div id="quiz-opciones" class="quiz-opciones"></div>
+
+          <div id="quiz-feedback-box" class="feedback-inline oculto">
+            <strong id="feedback-titulo"></strong>
+            <span id="feedback-texto"></span>
+          </div>
+
+          <div class="quiz-footer">
+            <button type="button" class="btn-outline" onclick="reiniciarQuiz()">
+              <i class="fa-solid fa-rotate-left"></i> Reiniciar
+            </button>
+            <button type="button" id="btn-siguiente-pregunta" class="btn-verde" onclick="siguientePregunta()" disabled>
+              Siguiente <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECCIÓN 6: PERFIL DEL ESTUDIANTE ================= -->
+      <section id="sec-perfil" class="seccion-aula oculta">
+        <div class="card-blanca perfil-unico-card">
+          <div class="perfil-top-row">
+            <div id="perfil-avatar-grande" class="avatar-grande">AL</div>
+            <div style="flex: 1;">
+              <h2 id="perfil-nombre-completo">Ana López Mendoza</h2>
+              <p class="perfil-sub">Estudiante DGETI • <strong class="verde-txt">CETis No. 72</strong></p>
+            </div>
+            <button type="button" class="btn-outline" onclick="abrirModalMetas()">
+              <i class="fa-solid fa-sliders"></i> Metas
+            </button>
+          </div>
+
+          <div class="perfil-resumen-strip">
+            <div>
+              <span>Experiencia Total</span>
+              <strong id="perfil-xp">1,200 XP</strong>
+            </div>
+            <div>
+              <span>Tiempo de Estudio</span>
+              <strong id="perfil-tiempo-total">4h 25m</strong>
+            </div>
+            <div>
+              <span>Calificación Materia</span>
+              <strong id="perfil-evals">Sin intentos</strong>
+            </div>
+          </div>
+
+          <div class="subtabs-bar" style="margin-top: 20px;">
+            <button type="button" id="subtab-actividad" class="subtab-btn active" onclick="cambiarSubtabPerfil('actividad')">
+              <i class="fa-solid fa-chart-column"></i> Actividad Semanal
+            </button>
+            <button type="button" id="subtab-insignias" class="subtab-btn" onclick="cambiarSubtabPerfil('insignias')">
+              <i class="fa-solid fa-award"></i> Insignias
+            </button>
+          </div>
+
+          <div id="vista-perfil-actividad">
+            <div class="card-head-row">
+              <strong style="font-size: 0.9rem; color: var(--azul-marino);">Minutos estudiados esta semana</strong>
+              <span id="meta-semanal-badge" class="meta-gold-pill">META: 4.4 / 4.0 HRS</span>
+            </div>
+            <div id="chart-semanal" class="chart-semanal"></div>
+          </div>
+
+          <div id="vista-perfil-insignias" class="oculto">
+            <div id="grid-insignias" class="grid-insignias"></div>
+          </div>
+
+          <div style="margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--borde-suave); display: flex; justify-content: flex-end;">
+            <button type="button" class="btn-outline" onclick="reiniciarProgresoTotal()">
+              <i class="fa-solid fa-rotate"></i> Restaurar datos iniciales
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <!-- =========================================================
+       MODALES INTERACTIVOS
+  ========================================================= -->
+  <!-- Modal: Ver Recurso -->
+  <div id="modal-recurso" class="modal-overlay oculto">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span id="modal-rec-tipo" class="badge-tipo">RECURSO</span>
+        <button type="button" class="btn-cerrar-modal" onclick="cerrarModalRecurso()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <h2 id="modal-rec-titulo" style="color: var(--azul-marino); margin-bottom: 4px;">Título del recurso</h2>
+      <p id="modal-rec-meta" class="modal-meta">Materia • Duración</p>
+      <div id="modal-rec-cuerpo" class="modal-cuerpo"></div>
+      <div class="modal-footer">
+        <button type="button" id="btn-fav-modal" class="btn-outline" onclick="alternarFavoritoModal()">
+          <i class="fa-regular fa-star"></i> Favorito
+        </button>
+        <button type="button" class="btn-outline" onclick="guardarRecursoEnApuntes()">
+          <i class="fa-solid fa-bookmark"></i> Guardar en Apuntes
+        </button>
+        <button type="button" class="btn-verde" onclick="cerrarModalRecurso()">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Nueva Nota -->
+  <div id="modal-nueva-nota" class="modal-overlay oculto">
+    <div class="modal-card modal-chico">
+      <div class="modal-header">
+        <h3 style="color: var(--azul-marino);">Crear Nuevo Apunte</h3>
+        <button type="button" class="btn-cerrar-modal" onclick="cerrarModalNuevaNota()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="formNotaRapida" class="form-nota">
+        <input type="text" id="nota-titulo" placeholder="Título del apunte" required>
+        <textarea id="nota-contenido" rows="4" placeholder="Escribe tus ideas principales..." required></textarea>
+        <input type="text" id="nota-etiquetas" placeholder="Etiquetas (ej. #examen #resumen)">
+        <div class="modal-footer">
+          <button type="button" class="btn-outline" onclick="cerrarModalNuevaNota()">Cancelar</button>
+          <button type="submit" class="btn-verde">Guardar Nota</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Configurar Metas -->
+  <div id="modal-metas" class="modal-overlay oculto">
+    <div class="modal-card modal-chico">
+      <div class="modal-header">
+        <h3 style="color: var(--azul-marino);">Configurar Metas de Estudio</h3>
+        <button type="button" class="btn-cerrar-modal" onclick="cerrarModalMetas()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="formMetas" class="form-nota">
+        <label style="font-size: 0.8rem; font-weight: 600;">Meta diaria (minutos):</label>
+        <input type="number" id="input-meta-diaria" min="10" max="180" step="5" required>
+        <label style="font-size: 0.8rem; font-weight: 600;">Meta semanal (horas):</label>
+        <input type="number" id="input-meta-semanal" min="1" max="35" step="0.5" required>
+        <div class="modal-footer">
+          <button type="button" class="btn-outline" onclick="cerrarModalMetas()">Cancelar</button>
+          <button type="submit" class="btn-verde">Guardar Metas</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Script principal -->
+  <script src="script.js"></script>
+</body>
+</html>
